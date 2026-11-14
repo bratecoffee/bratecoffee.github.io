@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brate Coffee - Canlı Kameralar</title>
+  <style>
+    :root {
+      --bg-dark: #121010;
+      --card-bg: #1e1919;
+      --bordo: #7a1c24;
+      --bordo-hover: #9e242f;
+      --text-light: #f5f0f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    header {
+      background: var(--card-bg);
+      border-bottom: 2px solid var(--bordo);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 { font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .live-dot { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; }
+    
+    .back-btn {
+      display: none;
+      background: var(--bordo);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .back-btn:hover { background: var(--bordo-hover); }
+
+    /* 6 Kameralı Izgara Görünümü */
+    .camera-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 16px;
+      flex: 1;
+    }
+    @media (max-width: 900px) { .camera-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .camera-grid { grid-template-columns: 1fr; } }
+
+    .cam-card {
+      background: var(--card-bg);
+      border: 1px solid #2e2626;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 16 / 9;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .cam-card:hover { border-color: var(--bordo); }
+    
+    .cam-card iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      pointer-events: none;
+    }
+    .cam-label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(18, 16, 16, 0.85);
+      border-left: 3px solid var(--bordo);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .expand-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(122, 28, 36, 0.9);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+
+    /* Tek Kamera Tam Ekran Modu */
+    .camera-grid.single-mode {
+      grid-template-columns: 1fr;
+      padding: 12px;
+    }
+    .camera-grid.single-mode .cam-card {
+      display: none;
+      aspect-ratio: auto;
+      height: calc(100vh - 82px);
+      cursor: default;
+    }
+    .camera-grid.single-mode .cam-card.active {
+      display: block;
+    }
+    .camera-grid.single-mode .cam-card.active iframe {
+      pointer-events: auto;
+    }
+    .camera-grid.single-mode .expand-hint {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><span class="live-dot"></span> Brate Coffee — Canlı İzleme</h1>
+    <button id="backBtn" class="back-btn" onclick="showAll()">← Tüm Kameralar (6'lı Görünüm)</button>
+  </header>
+
+  <div class="camera-grid" id="grid">
+    <div class="cam-card" onclick="openSingle(this)">
+      <span class="cam-label">Kamera 1</span>
+      <span class="expand-hint">Tam Ekran ⛶</span>
+      <iframe data-src="Kamera1" allowfullscreen></iframe>
+    </div>
+    <div class="cam-card" onclick="openSingle(this)">
+      <span class="cam-label">Kamera 2</span>
+      <span class="expand-hint">Tam Ekran ⛶</span>
+      <iframe data-src="Kamera2" allowfullscreen></iframe>
+    </div>
+    <div class="cam-card" onclick="openSingle(this)">
+      <span class="cam-label">Kamera 3</span>
+      <span class="expand-hint">Tam Ekran ⛶</span>
+      <iframe data-src="Kamera3" allowfullscreen></iframe>
+    </div>
+    <div class="cam-card" onclick="openSingle(this)">
+      <span class="cam-label">Kamera 4 (Çalışma Alanı)</span>
+      <span class="expand-hint">Tam Ekran ⛶</span>
+      <iframe data-src="Kamera4" allowfullscreen></iframe>
+    </div>
+    <div class="cam-card" onclick="openSingle(this)">
+      <span class="cam-label">Kamera 5 (Teras)</span>
+      <span class="expand-hint">Tam Ekran ⛶</span>
+      <iframe data-src="Kamera5" allowfullscreen></iframe>
+    </div>
+    <div class="cam-card" onclick="openSingle(this)">
+      <span class="cam-label">Kamera 6</span>
+      <span class="expand-hint">Tam Ekran ⛶</span>
+      <iframe data-src="Kamera6" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    const TUNNEL_URL = "https://coast-vampire-limitations-striking.trycloudflare.com";
+
+    document.querySelectorAll('iframe').forEach(frame => {
+      const camName = frame.getAttribute('data-src');
+      frame.src = `${TUNNEL_URL}/stream.html?src=${camName}`;
+    });
+
+    function openSingle(card) {
+      const grid = document.getElementById('grid');
+      if (grid.classList.contains('single-mode')) return;
+      
+      grid.classList.add('single-mode');
+      card.classList.add('active');
+      document.getElementById('backBtn').style.display = 'inline-block';
+    }
+
+    function showAll() {
+      const grid = document.getElementById('grid');
+      grid.classList.remove('single-mode');
+      document.querySelectorAll('.cam-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('backBtn').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
