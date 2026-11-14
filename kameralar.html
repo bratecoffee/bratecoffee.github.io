@@ -157,12 +157,27 @@
   </div>
 
   <script>
-    const TUNNEL_URL = "https://coast-vampire-limitations-striking.trycloudflare.com";
+    async function initCameras() {
+      try {
+        const res = await fetch("https://sadakat-api.bratecoffee35.workers.dev/kamera-url");
+        const data = await res.json();
+        const TUNNEL_URL = data.url;
 
-    document.querySelectorAll('iframe').forEach(frame => {
-      const camName = frame.getAttribute('data-src');
-      frame.src = `${TUNNEL_URL}/stream.html?src=${camName}`;
-    });
+        if (!TUNNEL_URL) {
+          alert("Kamera yayını şu an aktif değil.");
+          return;
+        }
+
+        document.querySelectorAll('iframe').forEach(frame => {
+          const camName = frame.getAttribute('data-src');
+          frame.src = `${TUNNEL_URL}/stream.html?src=${camName}`;
+        });
+      } catch (e) {
+        console.error("Bağlantı hatası:", e);
+      }
+    }
+
+    initCameras();
 
     function openSingle(card) {
       const grid = document.getElementById('grid');
