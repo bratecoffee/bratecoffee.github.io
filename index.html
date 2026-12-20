@@ -66,6 +66,8 @@
             border-radius: 14px;
             transition: all 0.2s ease;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: none;
+            cursor: pointer;
         }
 
         /* Personel Girişi */
@@ -104,6 +106,55 @@
             border: 1px solid #9e242f;
         }
         .btn-cameras:active { opacity: 0.8; }
+
+        /* Menü Seçim Penceresi (Modal) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            width: 100%;
+            max-width: 340px;
+            background: #1e1e1e;
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+        }
+        .modal-box h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #f5f0f0;
+        }
+        .btn-customer-menu {
+            background-color: #d4a373;
+            color: #121212;
+        }
+        .btn-digital-menu {
+            background-color: #2c2c2e;
+            color: #ffffff;
+            border: 1px solid #d4a373;
+        }
+        .btn-close {
+            margin-top: 12px;
+            background: transparent;
+            color: #a0a0a0;
+            font-size: 14px;
+            box-shadow: none;
+            padding: 10px;
+        }
+        .btn-close:active { opacity: 0.7; }
     </style>
 </head>
 <body>
@@ -120,12 +171,34 @@
         <!-- Yönlendirme Butonları -->
         <div class="btn-group">
             <a href="https://bratecoffee.github.io/personel/" class="btn btn-staff">Personel Girişi</a>
-            <a href="https://bratecoffee.github.io/menu/" class="btn btn-menu">Menü</a>
+            <button type="button" class="btn btn-menu" onclick="openMenuModal()">Menü</button>
             <a href="https://bratecoffee.github.io/sadakat/" class="btn btn-loyalty">Sadakat Kartı</a>
             <a href="https://bratecoffee.github.io/fatura/" class="btn btn-bills">Faturalar</a>
             <a href="https://bratecoffee.github.io/kameralar.html" class="btn btn-cameras">Canlı Kameralar</a>
         </div>
     </div>
+
+    <!-- Menü Seçim Penceresi -->
+    <div id="menuModal" class="modal-overlay" onclick="closeMenuModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h2>Menü Seçin</h2>
+            <div class="btn-group">
+                <a href="https://bratecoffee.gopos.com.tr/web-qr-menu" class="btn btn-customer-menu">Müşteri Menüsü</a>
+                <a href="https://bratecoffee.github.io/index2.html" class="btn btn-digital-menu">Dijital Menü</a>
+                <button type="button" class="btn btn-close" onclick="closeMenuModal()">Vazgeç</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openMenuModal() {
+            document.getElementById('menuModal').classList.add('active');
+        }
+
+        function closeMenuModal() {
+            document.getElementById('menuModal').classList.remove('active');
+        }
+    </script>
 
 </body>
 </html>
